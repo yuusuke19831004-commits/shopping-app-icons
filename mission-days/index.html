@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+  >
+
+  <title>MISSION DAYS</title>
+
+  <!-- iPhone ホーム画面アプリ設定 -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MISSION DAYS">
+
+  <meta name="theme-color" content="#f6f0e7">
+
+  <!--
+    GitHub Pagesと同じドメイン上の画像を使用。
+    mission-days フォルダの1つ上に置いてあるMISSION DAYSアイコンを参照。
+  -->
+  <link
+    rel="apple-touch-icon"
+    sizes="180x180"
+    href="../MISSION_DAYS_apple_touch_icon_180.png"
+  >
+
+  <link
+    rel="icon"
+    type="image/png"
+    sizes="180x180"
+    href="../MISSION_DAYS_apple_touch_icon_180.png"
+  >
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Helvetica Neue",
+        Arial,
+        sans-serif;
+      background: #f6f0e7;
+      color: #17313d;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding:
+        max(24px, env(safe-area-inset-top))
+        20px
+        max(24px, env(safe-area-inset-bottom));
+    }
+
+    .card {
+      width: min(420px, 100%);
+      background: #fffaf3;
+      border-radius: 28px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 16px 50px rgba(31, 54, 62, 0.12);
+    }
+
+    .icon {
+      width: 118px;
+      height: 118px;
+      margin: 0 auto 18px;
+      border-radius: 25px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(31, 54, 62, 0.16);
+      background: white;
+    }
+
+    .icon img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .brand {
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      font-weight: 800;
+      opacity: 0.55;
+      margin-bottom: 5px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 31px;
+      letter-spacing: -1px;
+    }
+
+    .message {
+      margin: 18px 0 0;
+      font-size: 15px;
+      line-height: 1.75;
+      color: #5f625f;
+    }
+
+    .steps {
+      margin-top: 22px;
+      padding: 16px;
+      border-radius: 18px;
+      background: #f0e9df;
+      text-align: left;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .steps strong {
+      color: #176d84;
+    }
+
+    .open-button {
+      display: block;
+      width: 100%;
+      border: 0;
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 17px;
+      background: linear-gradient(135deg, #176d84, #218f91);
+      color: white;
+      font-size: 16px;
+      font-weight: 900;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .small {
+      margin-top: 14px;
+      font-size: 11px;
+      line-height: 1.6;
+      color: #888076;
+    }
+
+    .launching {
+      display: none;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .spinner {
+      width: 42px;
+      height: 42px;
+      margin: 20px auto;
+      border: 4px solid #ded7cd;
+      border-top-color: #218f91;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="card">
+
+    <div id="setupView">
+
+      <div class="icon">
+        <img
+          src="../MISSION_DAYS_apple_touch_icon_180.png"
+          alt="MISSION DAYS"
+        >
+      </div>
+
+      <div class="brand">
+        FAMILY ・ CHALLENGE ・ GROWTH
+      </div>
+
+      <h1>MISSION DAYS</h1>
+
+      <p class="message">
+        MISSION DAYSをiPhoneのホーム画面へ追加するためのページです。
+      </p>
+
+      <div class="steps">
+        <strong>iPhoneでの追加方法</strong><br>
+        ① Safariの「共有」ボタンを押す<br>
+        ② 「ホーム画面に追加」を押す<br>
+        ③ 「追加」を押す<br><br>
+
+        追加後は、ホーム画面の
+        <strong>MISSION DAYS</strong>
+        から起動してください。
+      </div>
+
+      <a
+        class="open-button"
+        href="https://script.google.com/macros/s/AKfycbw3t1s2C4iQ3zdedpjEueGTR4dCq8WoMRIIUOnKgfYASIPlp2c36KhIDfyheZdTdh5nLQ/exec"
+      >
+        MISSION DAYSを開く
+      </a>
+
+      <div class="small">
+        ホーム画面から起動した場合は、MISSION DAYS本体へ自動で移動します。
+      </div>
+
+    </div>
+
+
+    <div
+      id="launchView"
+      class="launching"
+    >
+
+      <div class="icon">
+        <img
+          src="../MISSION_DAYS_apple_touch_icon_180.png"
+          alt="MISSION DAYS"
+        >
+      </div>
+
+      <h1>MISSION DAYS</h1>
+
+      <div class="spinner"></div>
+
+      <p>
+        MISSIONを起動しています...
+      </p>
+
+    </div>
+
+  </main>
+
+
+  <script>
+    const MISSION_DAYS_URL =
+      'https://script.google.com/macros/s/AKfycbw3t1s2C4iQ3zdedpjEueGTR4dCq8WoMRIIUOnKgfYASIPlp2c36KhIDfyheZdTdh5nLQ/exec';
+
+
+    /*
+      iPhoneのホーム画面から起動されたか判定。
+
+      Safariで普通に開いたとき
+      → このページに留まり、ホーム画面追加ができる。
+
+      ホーム画面からアプリとして起動
+      → Apps Script版MISSION DAYSへ自動移動。
+    */
+
+    const isStandalone =
+      window.navigator.standalone === true ||
+      window.matchMedia('(display-mode: standalone)').matches;
+
+
+    if (isStandalone) {
+
+      document
+        .getElementById('setupView')
+        .style.display = 'none';
+
+      document
+        .getElementById('launchView')
+        .style.display = 'block';
+
+
+      setTimeout(function () {
+
+        window.location.replace(
+          MISSION_DAYS_URL
+        );
+
+      }, 350);
+
+    }
+  </script>
+
+</body>
+</html>
