@@ -9,6 +9,8 @@
   --border: #e3e3e3;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+/* ダブルタップ拡大待ちを無くし、タップに即反応させる */
+button, .item-name, .item-aisle, .tab, .memo-info { touch-action: manipulation; }
 html, body {
   margin: 0; padding: 0;
   background: var(--bg);
@@ -155,6 +157,8 @@ main { flex: 1; padding: 8px 12px 100px 12px; }
   display: flex; align-items: center; justify-content: center;
 }
 .item-card.purchasing { opacity: 0.4; }
+/* 追加・編集がまだサーバーへ送信中の商品（確定すると通常表示に戻る） */
+.item-card.pending-sync { opacity: 0.8; }
 .edit-btn {
   flex: 0 0 auto;
   width: 36px; height: 36px;
@@ -293,6 +297,46 @@ main { flex: 1; padding: 8px 12px 100px 12px; }
 }
 .memo-save-btn { background: var(--primary); color: white; }
 .memo-cancel-btn { background: var(--bg); color: var(--sub); }
+
+/* 未送信の操作があるときの小さな表示 / 処理時間の計測表示(?debug=1) */
+.sync-status {
+  position: fixed;
+  left: 14px; bottom: 30px;
+  background: rgba(30,30,30,0.82);
+  color: white;
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 14px;
+  z-index: 26;
+}
+.sync-status.stalled { background: #c0392b; }
+.sync-status.hidden { display: none; }
+.debug-panel {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  max-height: 38vh;
+  overflow: auto;
+  margin: 0;
+  padding: 6px 8px;
+  background: rgba(0,0,0,0.82);
+  color: #9fe870;
+  font-size: 10px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  z-index: 80;
+}
+.debug-panel.hidden { display: none; }
+.memo-retry-btn {
+  margin-top: 12px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 22px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.memo-form button:disabled { opacity: 0.5; }
 
 /* Refresh floating button */
 .refresh-fab {

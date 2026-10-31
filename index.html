@@ -51,6 +51,10 @@
 
     <button class="refresh-fab" id="refreshBtn">🔄</button>
     <div class="toast" id="toast"></div>
+    <!-- 未送信の操作があるときだけ表示（タップで再送） -->
+    <div class="sync-status hidden" id="syncStatus"></div>
+    <!-- 処理時間の計測表示（URLに ?debug=1 を付けたときだけ表示。?debug=0 で非表示） -->
+    <pre class="debug-panel hidden" id="debugPanel"></pre>
   </div>
 
   <!-- 初回利用者選択 / 設定モーダル -->
@@ -108,19 +112,41 @@
     <button id="errorRetryBtn">再読み込み</button>
   </div>
 
+  <script src="sync.js"></script>
   <script src="app.js"></script>
   <script>
-    // 静的ファイル（HTML/CSS/JS/アイコン等）を端末キャッシュするService Worker。
-    // 対応していないブラウザでは何も起きず、既存動作に影響しない。
-    // 買い物データ・Apps Script APIはService Workerでキャッシュしない
-    // （sw.js側でnetwork-only扱いにしている）。
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js').catch(function (err) {
-          console.warn('Service Workerの登録に失敗しました（アプリ動作には影響しません）:', err);
-        });
-      });
-    }
+    // 起動チェック（白画面対策）:
+    // ページ読み込み後3秒たっても app.js が起動完了の印（window.__appBooted）を立てなかった場合、
+    // キャッシュの不整合などで画面が出ていないとみなし、Service Workerと静的ファイルのキャッシュだけを
+    // 削除して1回だけ再読み込みする。買い物データ・未送信の操作（localStorage）には触れない。
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        if (window.__appBooted) return;
+        var KEY = 'shopping_app_recovered_at';
+        try {
+          var last = Number(sessionStorage.getItem(KEY) || 0);
+          if (Date.now() - last < 60000) {
+            document.body.insertAdjacentHTML('afterbegin',
+              '<p style="padding:24px;font-size:15px;line-height:1.7">読み込みに失敗しました。通信状況を確認し、アプリを一度閉じてからもう一度開いてください。</p>');
+            return;
+          }
+          sessionStorage.setItem(KEY, String(Date.now()));
+        } catch (e) {}
+        var tasks = [];
+        if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+          tasks.push(navigator.serviceWorker.getRegistrations().then(function (regs) {
+            return Promise.all(regs.map(function (r) { return r.unregister(); }));
+          }));
+        }
+        if (window.caches && caches.keys) {
+          tasks.push(caches.keys().then(function (keys) {
+            return Promise.all(keys.filter(function (k) { return k.indexOf('shopping-app-static-') === 0; })
+              .map(function (k) { return caches.delete(k); }));
+          }));
+        }
+        Promise.all(tasks).catch(function () {}).then(function () { location.reload(); });
+      }, 3000);
+    });
   </script>
 </body>
 </html>
