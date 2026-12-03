@@ -1,12 +1,14 @@
 :root {
-  --bg: #f4f5f7;
-  --card: #ffffff;
-  --primary: #ff8a00;
-  --primary-dark: #e67600;
-  --text: #222;
-  --sub: #888;
-  --danger: #e74c3c;
-  --border: #e3e3e3;
+  --bg: #f6f0e9;
+  --card: #fffdf9;
+  --primary: #b9825f;
+  --primary-dark: #8f5d40;
+  --text: #46403b;
+  --sub: #8d847c;
+  --danger: #b0605a;
+  --border: #e8ded3;
+  --tint: #f0e5da;
+  --header-h: 128px;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 /* ダブルタップ拡大待ちを無くし、タップに即反応させる */
@@ -67,7 +69,7 @@ header h1 { font-size: 18px; margin: 0; font-weight: 700; }
   padding: 12px 16px;
   background: var(--card);
   border-bottom: 1px solid var(--border);
-  position: sticky; top: 96px; z-index: 15;
+  position: sticky; top: var(--header-h); z-index: 15;
 }
 .add-form input[type="text"] {
   flex: 1;
@@ -140,7 +142,7 @@ main { flex: 1; padding: 8px 12px 100px 12px; }
   font-size: 16px;
   font-weight: 700;
   color: var(--primary-dark);
-  background: #fff3e6;
+  background: var(--tint);
   border-radius: 10px;
   padding: 6px 10px;
   min-width: 34px;
@@ -151,7 +153,7 @@ main { flex: 1; padding: 8px 12px 100px 12px; }
   width: 40px; height: 40px;
   border-radius: 50%;
   border: none;
-  background: #fdecea;
+  background: #f4e4e0;
   color: var(--danger);
   font-size: 18px;
   display: flex; align-items: center; justify-content: center;
@@ -177,12 +179,12 @@ main { flex: 1; padding: 8px 12px 100px 12px; }
   font-size: 11px;
   font-weight: 600;
   color: var(--primary-dark);
-  background: #fff3e6;
-  border: 1px solid #ffd8a8;
+  background: var(--tint);
+  border: 1px solid #e2cdbb;
   border-radius: 20px;
   padding: 2px 10px;
 }
-.item-aisle:active { background: #ffe4bf; }
+.item-aisle:active { background: #e7d6c7; }
 
 .aisle-option {
   width: 100%;
@@ -196,7 +198,7 @@ main { flex: 1; padding: 8px 12px 100px 12px; }
 }
 .aisle-option.selected {
   border-color: var(--primary);
-  background: #fff3e6;
+  background: var(--tint);
   color: var(--primary-dark);
 }
 
@@ -207,7 +209,7 @@ main { flex: 1; padding: 8px 12px 100px 12px; }
   padding: 12px 16px;
   background: var(--card);
   border-bottom: 1px solid var(--border);
-  position: sticky; top: 96px; z-index: 15;
+  position: sticky; top: var(--header-h); z-index: 15;
 }
 .memo-form input[type="text"], .memo-form textarea {
   font-size: 16px;
@@ -403,7 +405,7 @@ main { flex: 1; padding: 8px 12px 100px 12px; }
 }
 .user-option.selected {
   border-color: var(--primary);
-  background: #fff3e6;
+  background: var(--tint);
   color: var(--primary-dark);
 }
 .modal-close {
@@ -431,7 +433,7 @@ main { flex: 1; padding: 8px 12px 100px 12px; }
   left: 12px; right: 12px; top: 12px;
   max-width: 456px;
   margin: 0 auto;
-  background: #fdecea;
+  background: #f4e4e0;
   border: 1px solid #f5c6cb;
   color: #a83226;
   border-radius: 12px;
@@ -453,3 +455,65 @@ main { flex: 1; padding: 8px 12px 100px 12px; }
   font-size: 13px;
   font-weight: 600;
 }
+
+/* くすみカラー・小さめ表示（タブは4列で折り返して一覧表示）
+   入力欄の文字は16pxのまま（小さくするとiPhoneが勝手に拡大するため） */
+header { padding: 8px 10px 0 10px; }
+header .top-row { margin-bottom: 6px; }
+header h1 { font-size: 15px; }
+.icon-btn { width: 30px; height: 30px; font-size: 14px; }
+.tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding-bottom: 8px; overflow: visible; }
+.tab { white-space: pre-line; line-height: 1.35; padding: 4px 0; border-radius: 9px; font-size: 10px; letter-spacing: -0.02em; overflow: hidden; }
+.add-form { gap: 6px; padding: 8px 10px; }
+.add-form input[type="text"], .add-form input[type="number"] { padding-top: 7px; padding-bottom: 7px; }
+main { padding: 6px 10px 100px 10px; }
+.empty-state { font-size: 13px; }
+.item-card { gap: 8px; padding: 6px 8px; margin-bottom: 5px; border-radius: 10px; box-shadow: none; border: 1px solid var(--border); }
+.check-btn { width: 36px; height: 36px; font-size: 17px; border-width: 1.5px; }
+.item-name { font-size: 14px; }
+.item-meta { font-size: 10px; margin-top: 1px; }
+.item-qty { font-size: 13px; padding: 4px 7px; min-width: 28px; border-radius: 8px; }
+.edit-btn { width: 32px; height: 32px; font-size: 13px; background: #ece8e3; color: #6d655e; }
+.delete-btn { width: 32px; height: 32px; font-size: 14px; }
+.item-aisle { font-size: 10px; margin-top: 2px; padding: 1px 8px; }
+.memo-card { padding: 9px 10px; margin-bottom: 6px; border-radius: 10px; }
+.memo-title { font-size: 14px; }
+.memo-detail-preview { font-size: 12px; color: #6d655e; }
+
+/* コンパクト表示: 一度にたくさん見えるようにする（商品名は遠目でも読める大きさを残す） */
+header { padding: 4px 8px 0 8px; }
+header .top-row { margin-bottom: 3px; }
+header h1 { font-size: 13px; }
+.icon-btn { width: 26px; height: 26px; font-size: 12px; }
+.tabs { gap: 3px; padding-bottom: 5px; }
+.tab { white-space: nowrap; line-height: 1.2; padding: 7px 0; border-radius: 7px; font-size: 11px; }
+.add-form { padding: 5px 8px; gap: 5px; }
+.add-form input[type="text"], .add-form input[type="number"] { padding-top: 4px; padding-bottom: 4px; border-radius: 8px; }
+.add-form button { border-radius: 8px; font-size: 18px; padding: 0 14px; }
+main { padding: 4px 6px 90px 6px; }
+.item-card { gap: 6px; padding: 3px 6px; margin-bottom: 3px; border-radius: 8px; }
+.check-btn { width: 30px; height: 30px; font-size: 14px; }
+.item-info { display: flex; flex-wrap: wrap; align-items: center; column-gap: 6px; }
+.item-name { flex: 0 0 100%; font-size: 14px; line-height: 1.3; }
+.item-meta { font-size: 9px; margin: 0; }
+.item-aisle { font-size: 9px; margin: 0; padding: 0 6px; }
+.item-qty { font-size: 12px; padding: 2px 5px; min-width: 26px; }
+.edit-btn, .delete-btn { width: 28px; height: 28px; font-size: 12px; }
+.refresh-fab { width: 40px; height: 40px; font-size: 16px; right: 10px; bottom: 16px; }
+
+/* さらに小さく（一覧性を優先） */
+header { padding: 3px 6px 0 6px; }
+header .top-row { margin-bottom: 2px; }
+header h1 { font-size: 11px; }
+.icon-btn { width: 22px; height: 22px; font-size: 11px; }
+.tabs { gap: 2px; padding-bottom: 4px; }
+.tab { padding: 5px 0; border-radius: 6px; font-size: 10px; }
+.add-form { padding: 4px 6px; }
+.add-form input[type="text"], .add-form input[type="number"] { padding-top: 2px; padding-bottom: 2px; }
+.item-card { gap: 5px; padding: 1px 5px; margin-bottom: 2px; border-radius: 6px; }
+.check-btn { width: 26px; height: 26px; font-size: 12px; border-width: 1px; }
+.item-name { font-size: 12px; line-height: 1.25; }
+.item-meta { font-size: 8px; line-height: 1.3; }
+.item-aisle { font-size: 8px; line-height: 1.3; }
+.item-qty { font-size: 11px; padding: 1px 4px; min-width: 22px; border-radius: 6px; }
+.edit-btn, .delete-btn { width: 26px; height: 26px; font-size: 11px; }

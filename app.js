@@ -286,10 +286,13 @@ function renderTabs() {
   ALL_TABS.forEach(function (cat) {
     var btn = document.createElement('button');
     btn.className = 'tab' + (cat === state.currentCategory ? ' active' : '');
-    btn.textContent = CATEGORY_ICONS[cat] + ' ' + cat;
+    btn.textContent = cat;
     btn.addEventListener('click', function () { onSelectTab(cat); });
     tabsEl.appendChild(btn);
   });
+  // 入力欄はヘッダーのすぐ下に固定する（ヘッダーの高さは画面幅で変わるため実測する）
+  var header = document.querySelector('header');
+  if (header && header.offsetHeight) document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
   document.getElementById('appTitle').textContent = CATEGORY_ICONS[state.currentCategory] + ' ' + state.currentCategory;
   document.getElementById('shoppingSection').classList.toggle('hidden', state.currentCategory === MEMO_TAB);
   document.getElementById('memoSection').classList.toggle('hidden', state.currentCategory !== MEMO_TAB);

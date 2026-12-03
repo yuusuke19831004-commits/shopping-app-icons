@@ -21,7 +21,7 @@
  *   （CACHE_VERSION が変わらないと、端末は古い版を使い続ける。必ず実行してからアップロードする）
  */
 
-var CACHE_VERSION = 'h-b197a45e49';
+var CACHE_VERSION = 'h-923b21e633';
 var CACHE_PREFIX = 'shopping-app-static-';
 var CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 

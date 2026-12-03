@@ -3,8 +3,8 @@
   "short_name": "買い物リスト",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f4f5f7",
-  "theme_color": "#ff8a00",
+  "background_color": "#f6f0e9",
+  "theme_color": "#b9825f",
   "icons": [
     {
       "src": "icon-touch.png",
