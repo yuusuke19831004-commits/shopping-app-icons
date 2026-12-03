@@ -34,8 +34,8 @@ var CATEGORY_ICONS = {
 };
 // サーバー側 AISLE_CATEGORIES と同じ並び（① スーパーの売り場順）
 var AISLE_CATEGORIES = [
-  '野菜', '果物', '精肉', '鮮魚', '乳製品・卵',
-  '常温食品', '飲料・お菓子', '日用品', '冷凍食品・アイス・氷', 'その他'
+  '野菜', '果物', '卵・納豆・豆腐', '精肉', '鮮魚', '調味料',
+  '常温食品', '飲料・お菓子', '日用品', '乳製品', '冷凍食品・アイス・氷', 'その他'
 ];
 var STORAGE_KEY = 'shopping_app_user';
 var MEMOS_CACHE_KEY = 'shopping_app_memos_cache';
