@@ -87,9 +87,16 @@
         var n = aisleOrder.indexOf(it.aisle);
         return n === -1 ? aisleOrder.length : n;
       };
+      // サーバーの topRank_ と同じ: キャベツ・レタス → バナナ → ほかの野菜 → それ以外
+      var low = function (it) {
+        var has = function (k) { return String(it.name).indexOf(k) !== -1; };
+        if (it.aisle === '野菜') return ['キャベツ', 'きゃべつ', 'レタス'].some(has) ? 0 : 2;
+        if (it.aisle === '果物' && (has('バナナ') || has('ばなな'))) return 1;
+        return 3;
+      };
       items[supermarket] = list
         .map(function (it, i) { return { it: it, i: i }; })
-        .sort(function (a, b) { return (idx(a.it) - idx(b.it)) || (a.i - b.i); })
+        .sort(function (a, b) { return (low(a.it) - low(b.it)) || (idx(a.it) - idx(b.it)) || (a.i - b.i); })
         .map(function (e) { return e.it; });
     }
 
